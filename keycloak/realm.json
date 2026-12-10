@@ -1,0 +1,39 @@
+{
+  "realm": "demo",
+  "enabled": true,
+  "accessTokenLifespan": 300,
+  "roles": {
+    "realm": [{ "name": "user" }, { "name": "admin" }]
+  },
+  "clients": [
+    {
+      "clientId": "api-client",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": false
+    }
+  ],
+  "users": [
+    {
+      "username": "james",
+      "enabled": true,
+      "firstName": "James",
+      "lastName": "Demo",
+      "email": "james@example.com",
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "james123", "temporary": false }],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "john",
+      "enabled": true,
+      "firstName": "John",
+      "lastName": "Demo",
+      "email": "john@example.com",
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "john123", "temporary": false }],
+      "realmRoles": ["user", "admin"]
+    }
+  ]
+}
