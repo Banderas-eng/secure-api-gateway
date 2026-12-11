@@ -1,7 +1,7 @@
 {
   "realm": "demo",
   "enabled": true,
-  "accessTokenLifespan": 300,
+  "accessTokenLifespan": 60,
   "roles": {
     "realm": [{ "name": "user" }, { "name": "admin" }]
   },

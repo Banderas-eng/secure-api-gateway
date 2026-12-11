@@ -6,4 +6,5 @@ curl -s -X POST \
   -d client_id=api-client \
   -d username="$1" \
   -d password="$2" \
+  -d scope=openid \
   | python3 -c "import sys, json; print(json.load(sys.stdin)['access_token'])"
