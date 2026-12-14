@@ -1,13 +1,30 @@
 services:
+  traefik:
+    image: traefik:v3
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.web.address=:80
+      - --api.insecure=true
+    ports:
+      - "80:80"
+      - "8081:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
   users:
     build: ./services/users
-    ports:
-      - "8001:8000"
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.users.rule=PathPrefix(`/users`)
+      - traefik.http.services.users.loadbalancer.server.port=8000
 
   orders:
     build: ./services/orders
-    ports:
-      - "8002:8000"
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.orders.rule=PathPrefix(`/orders`)
+      - traefik.http.services.orders.loadbalancer.server.port=8000
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.7.5
