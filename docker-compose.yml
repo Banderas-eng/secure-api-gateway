@@ -25,6 +25,14 @@ services:
       - traefik.enable=true
       - traefik.http.routers.orders.rule=PathPrefix(`/orders`)
       - traefik.http.services.orders.loadbalancer.server.port=8000
+  
+  auth:
+    build: ./auth
+    environment:
+      ISSUER: ${KC_HOSTNAME}/realms/demo
+      JWKS_URL: http://keycloak:8080/realms/demo/protocol/openid-connect/certs
+    ports:
+      - "9000:8000"
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.7.5
