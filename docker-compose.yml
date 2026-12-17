@@ -14,20 +14,23 @@ services:
 
   users:
     build: ./services/users
+    environment:
+      ISSUER: ${KC_HOSTNAME}/realms/demo
+      JWKS_URL: http://keycloak:8080/realms/demo/protocol/openid-connect/certs
     labels:
       - traefik.enable=true
-      - traefik.http.routers.users.rule=PathPrefix(`/users`)
-      - traefik.http.routers.users.middlewares=jwt-auth
-      - traefik.http.services.users.loadbalancer.server.port=8000
 
   orders:
     build: ./services/orders
+    environment:
+      ISSUER: ${KC_HOSTNAME}/realms/demo
+      JWKS_URL: http://keycloak:8080/realms/demo/protocol/openid-connect/certs
     labels:
       - traefik.enable=true
       - traefik.http.routers.orders.rule=PathPrefix(`/orders`)
       - traefik.http.routers.orders.middlewares=jwt-auth
       - traefik.http.services.orders.loadbalancer.server.port=8000
-
+      
   auth:
     build: ./auth
     environment:
